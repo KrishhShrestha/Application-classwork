@@ -1,0 +1,26 @@
+﻿@page "/products"
+@using dami_website.Models
+@using dami_website.Components.Layout
+@using dami_website.Components.Cards
+@using dami_website.Stores
+
+<h3>Products</h3>
+
+@if (products.Count > 0)
+{
+	
+	<section style="display:flex; flex-wrap: wrap; gap: 6px">
+		@foreach (ProductItem el in products)
+		{
+			<ProductCard Product="@el" />
+		} 
+	</section>
+}
+else
+{
+	<div> No product found.</div>
+}
+
+@code{
+	List<ProductItem> products = ProductService.GetAllProducts();
+}

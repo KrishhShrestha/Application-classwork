@@ -1,0 +1,11 @@
+﻿@using dami_website.Models
+
+<div style="background-color: azure; padding: 16px; border-radius: 8px" class="product-card">
+	<img src="@Product.ImageUrl" alt="@Product.Name" />
+	<h4>@Product.Name</h4>
+	<p>@Product.Price.ToString("C")</p>
+</div>
+
+@code {
+	[Parameter] public ProductItem Product {get;set;}
+}

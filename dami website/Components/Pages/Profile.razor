@@ -1,0 +1,31 @@
+﻿@page "/profile"
+
+<h3>Profile</h3>
+
+<div>
+	<p>@profile.Name</p>
+	<p>@profile.CourseName</p>
+	<p>@profile.BatchYear</p>
+	<img src="@profile.ImageUrl" alt="Profile Image" />	
+</div>
+
+@code {
+
+	public struct UserProfile
+	{
+		public string Name { get; set; }
+		public string CourseName { get; set; }
+		public int BatchYear { get; set; }
+		public string ImageUrl { get; set; }
+	}
+
+	UserProfile profile = new UserProfile
+	{
+		Name = "ramri kt",
+		CourseName = "Computing",
+		BatchYear = 2026,
+		ImageUrl = "https://i.pinimg.com/564x/d3/5c/6a/d35c6a1664772dc43d2266750bf7a9d0.jpg"
+	};
+
+
+}

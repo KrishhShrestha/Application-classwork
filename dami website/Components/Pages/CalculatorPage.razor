@@ -1,0 +1,26 @@
+﻿@page "/calc"
+
+<h3>Simple Calculator</h3>
+
+<input type="number" @bind="A" />
+<input type="number" @bind="B" />
+
+<div>
+    <button @onclick="Add">+</button>
+    <button @onclick="Subtract">-</button>
+    <button @onclick="Multiply">*</button>
+    <button @onclick="Divide">/</button>
+</div>
+
+<p>Result: @Result</p>
+
+@code {
+    public double A { get; set; }
+    public double B { get; set; }
+    public double Result { get; set; }
+
+    void Add() => Result = A + B;
+    void Subtract() => Result = A - B;
+    void Multiply() => Result = A * B;
+    void Divide() => Result =  A / B;
+}

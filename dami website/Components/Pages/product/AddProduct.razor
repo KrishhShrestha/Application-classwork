@@ -1,0 +1,41 @@
+﻿@page "/add-product"
+@using dami_website.Models
+@using dami_website.Stores
+@inject NavigationManager NavigationManager
+
+<h3>AddProduct</h3>
+
+<EditForm Model="formItem" OnValidSubmit="handleSubmit">
+	<DataAnnotationsValidator />
+    <ValidationSummary />
+
+	@* <label>Id</label> <InputNumber class="form-control" @bind-Value="formItem.Id" /><ValidationMessage For="@(() => formItem.Name)" /> *@
+
+	<label>Name</label>
+	<InputText class="form-control" @bind-Value="formItem.Name" />
+	<ValidationMessage For="@(() => formItem.Name)" />
+
+	<label>ImageUrlw</label>
+	<InputText class="form-control" @bind-Value="formItem.ImageUrl" />
+	<ValidationMessage For="@(() => formItem.ImageUrl)" />
+	
+	<label>Price</label>
+	<InputNumber class="form-control" @bind-Value="formItem.Price" />
+	<ValidationMessage For="@(() => formItem.Price)" />
+
+	<button type="submit">
+		Add Button
+	</button>
+</EditForm>
+
+
+@code {
+	private ProductItem formItem = new();
+
+	private void handleSubmit()
+	{
+		ProductService.AddProduct(formItem);
+		formItem = new();
+        NavigationManager.NavigateTo("/products");
+	}
+}  

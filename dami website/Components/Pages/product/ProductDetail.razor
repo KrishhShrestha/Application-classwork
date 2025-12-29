@@ -1,0 +1,27 @@
+﻿@page "/products/{ProductId:int}"
+<h3>ProductDetail</h3>
+
+
+
+@if (product is null)
+{
+    <p>No product.</p>
+}
+else
+{
+    <img src="@product.ImageUrl" alt="@product.Name" />
+    <h4>@product.Name</h4>
+    <p>@product.Price.ToString("C")</p>
+}
+
+
+@code {
+    [Parameter]
+    public int ProductId { get; set; }
+
+    private ProductItem? product;
+
+    protected override void OnParametersSet(){
+        product = ProductService.GetProductById(ProductId);
+    }	
+}
