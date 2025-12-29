@@ -30,11 +30,12 @@
 
 
 @code {
+	ProductService service = new();
 	private ProductItem formItem = new();
-
+					
 	private void handleSubmit()
 	{
-		ProductService.AddProduct(formItem);
+		service.AddProduct(formItem);
 		formItem = new();
         NavigationManager.NavigateTo("/products");
 	}

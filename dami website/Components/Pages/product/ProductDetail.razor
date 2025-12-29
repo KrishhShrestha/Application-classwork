@@ -19,9 +19,11 @@ else
     [Parameter]
     public int ProductId { get; set; }
 
+    ProductService service = new();
+    
     private ProductItem? product;
 
     protected override void OnParametersSet(){
-        product = ProductService.GetProductById(ProductId);
+        product = service.GetProductById(ProductId);
     }	
 }

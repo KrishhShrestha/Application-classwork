@@ -7,7 +7,7 @@ using dami_website.Models;
 
 namespace dami_website.Stores
 {
-    static class ProductStore
+    public static class ProductStore
     {
         public static List<ProductItem> Products { get; } = new();
 

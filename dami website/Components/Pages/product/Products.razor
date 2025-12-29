@@ -21,6 +21,13 @@ else
 	<div> No product found.</div>
 }
 
-@code{
-	List<ProductItem> products = ProductService.GetAllProducts();
+@code {
+	List<ProductItem> products = new();
+	ProductService productService = new();
+
+	protected override void OnInitialized()
+	{
+		base.OnInitialized();
+		products = productService.GetAllProducts();
+	}
 }
